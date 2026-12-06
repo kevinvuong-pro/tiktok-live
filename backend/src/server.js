@@ -1,8 +1,8 @@
-import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
-import { createServer } from "http";
+import express from "express";
 import { Server } from "socket.io";
+import { createServer } from "http";
 
 import { LiveManager } from "./liveManager.js";
 
@@ -74,10 +74,7 @@ io.on("connection", (socket) => {
   socket.emit("live:status", live.getStatus());
 
   socket.on("live:sync", (lastEventId, callback) => {
-    const ack =
-      typeof callback === "function"
-        ? callback
-        : () => {};
+    const ack = typeof callback === "function" ? callback : () => {};
 
     try {
       const result = live.getEventsSince(lastEventId);

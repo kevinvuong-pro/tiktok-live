@@ -75,10 +75,7 @@ export function selectEventData(type, input) {
     totalLikeCount: firstValue(data.totalLikeCount, data.total_like_count),
     memberCount: firstValue(data.memberCount, data.member_count),
     action: firstValue(data.displayType, data.label, data.action),
-    question: firstValue(
-      data.question,
-      data.questionDetails?.content,
-    ),
+    question: firstValue(data.question, data.questionDetails?.content),
     room: pickRoom(data),
   };
 

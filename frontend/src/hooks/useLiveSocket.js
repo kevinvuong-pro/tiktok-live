@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from "react";
 import { io } from "socket.io-client";
+import { useRef, useState, useEffect, useCallback } from "react";
 
-const URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 const MAX_EVENTS = 500;
 const MAX_SEEN_IDS = 3000;
+const URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 function toEventList(value) {
   return Array.isArray(value) ? value.filter(Boolean) : [];
@@ -11,9 +11,9 @@ function toEventList(value) {
 
 export function useLiveSocket() {
   const [status, setStatus] = useState({
-    status: "disconnected",
-    username: null,
     eventCount: 0,
+    username: null,
+    status: "disconnected",
   });
 
   const [events, setEvents] = useState([]);
@@ -78,9 +78,7 @@ export function useLiveSocket() {
     setEvents((prev) => {
       const merged = reset ? accepted : [...accepted, ...prev];
 
-      merged.sort(
-        (a, b) => Number(b.sequence || 0) - Number(a.sequence || 0),
-      );
+      merged.sort((a, b) => Number(b.sequence || 0) - Number(a.sequence || 0));
 
       return merged.slice(0, MAX_EVENTS);
     });

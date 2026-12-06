@@ -1,5 +1,5 @@
-import fs from "node:fs/promises";
 import path from "node:path";
+import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const defaultDataDir = path.resolve(
@@ -95,11 +95,7 @@ class EventStore {
   }
 
   getSessionDirectory(date, timestamp = this.sessionTimestamp) {
-    return path.join(
-      this.dataDir,
-      formatDate(date),
-      String(timestamp),
-    );
+    return path.join(this.dataDir, formatDate(date), String(timestamp));
   }
 
   getFilePath(eventType) {
@@ -110,7 +106,10 @@ class EventStore {
   }
 
   getSessionPath() {
-    return path.join(this.getSessionDirectory(new Date(this.sessionTimestamp)), "<event-type>.jsonl");
+    return path.join(
+      this.getSessionDirectory(new Date(this.sessionTimestamp)),
+      "<event-type>.jsonl",
+    );
   }
 
   async pathExists(filePath) {

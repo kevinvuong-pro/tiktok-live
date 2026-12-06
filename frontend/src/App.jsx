@@ -1,29 +1,29 @@
-import { useEffect, useMemo, useState } from "react";
 import {
+  X,
+  Eye,
+  Zap,
+  Copy,
+  Gift,
+  Menu,
+  Wifi,
+  Clock,
+  Code2,
   Radio,
-  Activity,
   Users,
   Heart,
-  MessageCircle,
-  Gift,
-  Share2,
-  Wifi,
   Power,
   Search,
-  Trash2,
-  Menu,
-  X,
-  Zap,
-  Clock,
-  Eye,
-  Copy,
-  Code2,
-  LayoutDashboard,
+  Share2,
   Signal,
-  RefreshCw,
+  Trash2,
   Volume2,
   VolumeX,
+  Activity,
+  RefreshCw,
+  MessageCircle,
+  LayoutDashboard,
 } from "lucide-react";
+import { useMemo, useState, useEffect } from "react";
 
 import { useLiveSocket } from "./hooks/useLiveSocket";
 
@@ -966,8 +966,7 @@ export default function App() {
                   filteredEvents.map((event, index) => {
                     const style = getEventStyle(event.type);
                     const Icon = style.icon;
-                    const isChat =
-                      normalizeEventType(event.type) === "chat";
+                    const isChat = normalizeEventType(event.type) === "chat";
                     const isSpeaking = speakingEventId === event.id;
 
                     return (
@@ -1015,7 +1014,9 @@ export default function App() {
                         {isChat && (
                           <button
                             onClick={() => speakChat(event)}
-                            title={isSpeaking ? "Stop speaking" : "Speak comment"}
+                            title={
+                              isSpeaking ? "Stop speaking" : "Speak comment"
+                            }
                             aria-label={
                               isSpeaking
                                 ? "Stop speaking comment"

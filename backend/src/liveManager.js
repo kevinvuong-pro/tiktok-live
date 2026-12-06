@@ -1,17 +1,17 @@
-import { randomUUID } from "node:crypto";
 import {
-  TikTokLiveConnection,
-  WebcastEvent,
   ControlEvent,
+  WebcastEvent,
+  TikTokLiveConnection,
 } from "tiktok-live-connector";
+import { randomUUID } from "node:crypto";
 import EventStore from "./eventStore.js";
 import { extractUsername } from "./utils.js";
 import { selectEventData } from "./eventData.js";
 
 const MAX_EVENT_BUFFER = 2000;
+const DIAGNOSTIC_DELAY_MS = 50;
 const RECONNECT_BASE_DELAY = 2000;
 const RECONNECT_MAX_DELAY = 30000;
-const DIAGNOSTIC_DELAY_MS = 50;
 
 class LiveManager {
   constructor(io) {
@@ -386,7 +386,6 @@ class LiveManager {
 
     return { success: true };
   }
-
 }
 
 export { LiveManager };

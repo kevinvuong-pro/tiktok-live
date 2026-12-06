@@ -1,8 +1,8 @@
-import { test, afterEach } from "node:test";
-import assert from "node:assert/strict";
-import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import fs from "node:fs/promises";
+import assert from "node:assert/strict";
+import { test, afterEach } from "node:test";
 
 import EventStore from "../eventStore.js";
 
@@ -19,9 +19,9 @@ async function createStore() {
 
 afterEach(async () => {
   await Promise.all(
-    tempDirs.splice(0).map((dir) =>
-      fs.rm(dir, { recursive: true, force: true }),
-    ),
+    tempDirs
+      .splice(0)
+      .map((dir) => fs.rm(dir, { recursive: true, force: true })),
   );
 });
 
