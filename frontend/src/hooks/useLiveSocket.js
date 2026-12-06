@@ -16,18 +16,18 @@ export function useLiveSocket() {
     status: "disconnected",
   });
 
-  const [events, setEvents] = useState([]);
   const [room, setRoom] = useState(null);
   const [error, setError] = useState("");
+  const [events, setEvents] = useState([]);
 
-  const lastEventIdRef = useRef(null);
   const lastSequenceRef = useRef(0);
+  const lastEventIdRef = useRef(null);
 
-  const seenIdsRef = useRef(new Set());
-  const pendingEventsRef = useRef([]);
-  const isSyncingRef = useRef(false);
-  const syncGenerationRef = useRef(0);
   const socketRef = useRef(null);
+  const isSyncingRef = useRef(false);
+  const pendingEventsRef = useRef([]);
+  const syncGenerationRef = useRef(0);
+  const seenIdsRef = useRef(new Set());
 
   const resetEventState = useCallback(() => {
     syncGenerationRef.current += 1;
