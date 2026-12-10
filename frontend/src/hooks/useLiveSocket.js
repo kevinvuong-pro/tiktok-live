@@ -10,21 +10,19 @@ function toEventList(value) {
 }
 
 export function useLiveSocket() {
+  const [error, setError] = useState("");
+  const [room, setRoom] = useState(null);
   const [status, setStatus] = useState({
     eventCount: 0,
     username: null,
     status: "disconnected",
   });
-
-  const [room, setRoom] = useState(null);
-  const [error, setError] = useState("");
   const [events, setEvents] = useState([]);
 
-  const lastSequenceRef = useRef(0);
-  const lastEventIdRef = useRef(null);
-
   const socketRef = useRef(null);
+  const lastSequenceRef = useRef(0);
   const isSyncingRef = useRef(false);
+  const lastEventIdRef = useRef(null);
   const pendingEventsRef = useRef([]);
   const syncGenerationRef = useRef(0);
   const seenIdsRef = useRef(new Set());
@@ -39,7 +37,25 @@ export function useLiveSocket() {
     setEvents([]);
     setRoom(null);
   }, []);
+  const fetchMissedEvents = useCallback(async (cursor) => {
+    const params = new URLSearchParams();
 
+    if (cursor) {
+      params.set("lastEventId", cursor);
+    }
+
+    const query = params.toString();
+    const response = await fetch(
+      `${URL}/api/events${query ? `?${query}` : ""}`,
+    );
+    const result = await response.json();
+
+    if (!response.ok || !result?.success) {
+      throw new Error(result?.message || "Unable to sync events");
+    }
+
+    return result.data;
+  }, []);
   const ingestEvents = useCallback((incoming, { reset = false } = {}) => {
     const incomingEvents = toEventList(incoming);
 
@@ -83,27 +99,6 @@ export function useLiveSocket() {
       return merged.slice(0, MAX_EVENTS);
     });
   }, []);
-
-  const fetchMissedEvents = useCallback(async (cursor) => {
-    const params = new URLSearchParams();
-
-    if (cursor) {
-      params.set("lastEventId", cursor);
-    }
-
-    const query = params.toString();
-    const response = await fetch(
-      `${URL}/api/events${query ? `?${query}` : ""}`,
-    );
-    const result = await response.json();
-
-    if (!response.ok || !result?.success) {
-      throw new Error(result?.message || "Unable to sync events");
-    }
-
-    return result.data;
-  }, []);
-
   const finishSync = useCallback(
     (generation, result) => {
       if (generation !== syncGenerationRef.current) {
@@ -120,7 +115,6 @@ export function useLiveSocket() {
     },
     [ingestEvents],
   );
-
   const syncEvents = useCallback(
     (socket) => {
       const generation = ++syncGenerationRef.current;
@@ -162,11 +156,11 @@ export function useLiveSocket() {
 
   useEffect(() => {
     const socket = io(URL, {
+      timeout: 20000,
       reconnection: true,
-      reconnectionAttempts: Infinity,
       reconnectionDelay: 1000,
       reconnectionDelayMax: 5000,
-      timeout: 20000,
+      reconnectionAttempts: Infinity,
     });
 
     socketRef.current = socket;
@@ -232,10 +226,10 @@ export function useLiveSocket() {
     try {
       const response = await fetch(`${URL}/api/connect`, {
         method: "POST",
+        body: JSON.stringify({ username }),
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ username }),
       });
 
       const result = await response.json();
@@ -271,10 +265,10 @@ export function useLiveSocket() {
   }
 
   return {
-    status,
-    events,
     room,
     error,
+    events,
+    status,
     connect,
     disconnect,
   };

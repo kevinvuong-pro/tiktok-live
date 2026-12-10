@@ -1,9 +1,10 @@
+import { randomUUID } from "node:crypto";
 import {
   ControlEvent,
   WebcastEvent,
   TikTokLiveConnection,
 } from "tiktok-live-connector";
-import { randomUUID } from "node:crypto";
+
 import EventStore from "./eventStore.js";
 import { extractUsername } from "./utils.js";
 import { selectEventData } from "./eventData.js";
@@ -68,11 +69,11 @@ class LiveManager {
 
   addEvent(type, data) {
     const event = {
-      id: randomUUID(),
-      sequence: ++this.eventSequence,
       type,
-      username: this.username,
+      id: randomUUID(),
       timestamp: Date.now(),
+      username: this.username,
+      sequence: ++this.eventSequence,
       data: selectEventData(type, data),
     };
 
@@ -94,8 +95,8 @@ class LiveManager {
   getEventsSince(lastEventId) {
     if (!lastEventId) {
       return {
-        events: this.eventBuffer.slice(),
         resetRequired: false,
+        events: this.eventBuffer.slice(),
       };
     }
 
@@ -105,14 +106,14 @@ class LiveManager {
 
     if (index === -1) {
       return {
-        events: this.eventBuffer.slice(),
         resetRequired: true,
+        events: this.eventBuffer.slice(),
       };
     }
 
     return {
-      events: this.eventBuffer.slice(index + 1),
       resetRequired: false,
+      events: this.eventBuffer.slice(index + 1),
     };
   }
 

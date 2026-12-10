@@ -48,8 +48,8 @@ app.post("/api/connect", async (req, res) => {
     const result = await live.connect(req.body.username);
 
     res.json({
-      success: true,
       data: result,
+      success: true,
     });
   } catch (error) {
     console.error("[API /connect] Full error:", error);
@@ -80,8 +80,8 @@ io.on("connection", (socket) => {
       const result = live.getEventsSince(lastEventId);
 
       ack({
-        success: true,
         data: result,
+        success: true,
       });
     } catch (error) {
       console.error("[Socket] Sync failed:", error);

@@ -8,10 +8,10 @@ import {
   Wifi,
   Clock,
   Code2,
-  Radio,
-  Users,
   Heart,
   Power,
+  Radio,
+  Users,
   Search,
   Share2,
   Signal,
@@ -200,115 +200,115 @@ function getEventStyle(type) {
   const normalizedType = normalizeEventType(type || "event");
 
   const styles = {
-    chat: {
-      icon: MessageCircle,
-      color: "text-sky-400",
-      bg: "bg-sky-400/10",
-      label: "CHAT",
-    },
-    gift: {
-      icon: Gift,
-      color: "text-amber-400",
-      bg: "bg-amber-400/10",
-      label: "GIFT",
+    goal: {
+      icon: Zap,
+      label: "GOAL",
+      bg: "bg-amber-300/10",
+      color: "text-amber-300",
     },
     like: {
       icon: Heart,
-      color: "text-pink-400",
-      bg: "bg-pink-400/10",
       label: "LIKE",
+      bg: "bg-pink-400/10",
+      color: "text-pink-400",
     },
-    member: {
-      icon: Users,
-      color: "text-violet-400",
-      bg: "bg-violet-400/10",
-      label: "MEMBER",
-    },
-    follow: {
-      icon: Users,
-      color: "text-emerald-400",
-      bg: "bg-emerald-400/10",
-      label: "FOLLOW",
-    },
-    share: {
-      icon: Share2,
-      color: "text-cyan-400",
-      bg: "bg-cyan-400/10",
-      label: "SHARE",
-    },
-    subscribe: {
-      icon: Users,
-      color: "text-yellow-400",
-      bg: "bg-yellow-400/10",
-      label: "SUBSCRIBE",
-    },
-    social: {
-      icon: Users,
-      color: "text-teal-400",
-      bg: "bg-teal-400/10",
-      label: "SOCIAL",
+    gift: {
+      icon: Gift,
+      label: "GIFT",
+      bg: "bg-amber-400/10",
+      color: "text-amber-400",
     },
     emote: {
       icon: Heart,
-      color: "text-pink-300",
-      bg: "bg-pink-300/10",
       label: "EMOTE",
+      bg: "bg-pink-300/10",
+      color: "text-pink-300",
     },
-    question: {
-      icon: MessageCircle,
-      color: "text-orange-400",
-      bg: "bg-orange-400/10",
-      label: "QUESTION",
+    share: {
+      icon: Share2,
+      label: "SHARE",
+      bg: "bg-cyan-400/10",
+      color: "text-cyan-400",
+    },
+    social: {
+      icon: Users,
+      label: "SOCIAL",
+      bg: "bg-teal-400/10",
+      color: "text-teal-400",
     },
     envelope: {
       icon: Gift,
-      color: "text-red-400",
-      bg: "bg-red-400/10",
       label: "ENVELOPE",
+      bg: "bg-red-400/10",
+      color: "text-red-400",
+    },
+    chat: {
+      label: "CHAT",
+      bg: "bg-sky-400/10",
+      icon: MessageCircle,
+      color: "text-sky-400",
     },
     poll: {
-      icon: Activity,
-      color: "text-indigo-400",
-      bg: "bg-indigo-400/10",
       label: "POLL",
+      icon: Activity,
+      bg: "bg-indigo-400/10",
+      color: "text-indigo-400",
     },
-    goal: {
-      icon: Zap,
-      color: "text-amber-300",
-      bg: "bg-amber-300/10",
-      label: "GOAL",
+    member: {
+      icon: Users,
+      label: "MEMBER",
+      bg: "bg-violet-400/10",
+      color: "text-violet-400",
     },
     room_user: {
       icon: Eye,
-      color: "text-blue-400",
-      bg: "bg-blue-400/10",
       label: "ROOM USER",
+      bg: "bg-blue-400/10",
+      color: "text-blue-400",
     },
-    link_mic_battle: {
-      icon: Zap,
-      color: "text-purple-400",
-      bg: "bg-purple-400/10",
-      label: "PK BATTLE",
-    },
-    live_intro: {
-      icon: Radio,
-      color: "text-cyan-300",
-      bg: "bg-cyan-300/10",
-      label: "LIVE INTRO",
+    follow: {
+      icon: Users,
+      label: "FOLLOW",
+      bg: "bg-emerald-400/10",
+      color: "text-emerald-400",
     },
     stream_end: {
       icon: Power,
-      color: "text-red-400",
       bg: "bg-red-400/10",
       label: "STREAM END",
+      color: "text-red-400",
+    },
+    live_intro: {
+      icon: Radio,
+      label: "LIVE INTRO",
+      bg: "bg-cyan-300/10",
+      color: "text-cyan-300",
+    },
+    subscribe: {
+      icon: Users,
+      label: "SUBSCRIBE",
+      bg: "bg-yellow-400/10",
+      color: "text-yellow-400",
+    },
+    link_mic_battle: {
+      icon: Zap,
+      label: "PK BATTLE",
+      bg: "bg-purple-400/10",
+      color: "text-purple-400",
+    },
+    question: {
+      label: "QUESTION",
+      icon: MessageCircle,
+      bg: "bg-orange-400/10",
+      color: "text-orange-400",
     },
   };
 
   return (
     styles[normalizedType] || {
       icon: Zap,
-      color: "text-slate-400",
       bg: "bg-slate-400/10",
+      color: "text-slate-400",
       label: normalizedType.replace(/_/g, " ").toUpperCase(),
     }
   );
@@ -318,7 +318,7 @@ function getEventStyle(type) {
 // COMPONENTS
 // ========================================
 
-function StatCard({ label, value, icon: Icon, color, description }) {
+function StatCard({ color, label, value, icon: Icon, description }) {
   return (
     <div className="rounded-2xl border border-white/[0.06] bg-[#111827] p-4 transition hover:border-white/10 sm:p-5">
       <div className="flex items-center justify-between">
@@ -340,7 +340,7 @@ function StatCard({ label, value, icon: Icon, color, description }) {
   );
 }
 
-function SectionTitle({ title, subtitle, right }) {
+function SectionTitle({ right, title, subtitle }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div>
@@ -360,28 +360,22 @@ function SectionTitle({ title, subtitle, right }) {
 
 export default function App() {
   const {
-    status,
-    events = [],
     room,
     error,
+    status,
     connect,
     disconnect,
+    events = [],
   } = useLiveSocket();
 
   const [input, setInput] = useState("");
-  const [filter, setFilter] = useState("all");
   const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [rawEvent, setRawEvent] = useState(null);
   const [clearBefore, setClearBefore] = useState(0);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [speakingEventId, setSpeakingEventId] = useState(null);
-
-  const username = getUsername(input);
-
-  const connected = status?.status === "connected";
-  const connecting =
-    status?.status === "connecting" || status?.status === "reconnecting";
 
   useEffect(() => {
     return () => {
@@ -401,49 +395,6 @@ export default function App() {
       return timestamp > clearBefore;
     });
   }, [events, clearBefore]);
-
-  // ========================================
-  // STATISTICS
-  // ========================================
-
-  const stats = useMemo(() => {
-    const count = (type) =>
-      visibleEvents.filter(
-        (event) => normalizeEventType(event.type) === normalizeEventType(type),
-      ).length;
-
-    return [
-      {
-        label: "VIEWERS",
-        value: room?.user_count ?? room?.userCount ?? 0,
-        icon: Eye,
-        color: "text-violet-400",
-        description: "Current audience",
-      },
-      {
-        label: "LIKES",
-        value: count("like"),
-        icon: Heart,
-        color: "text-pink-400",
-        description: "Like events received",
-      },
-      {
-        label: "COMMENTS",
-        value: count("chat"),
-        icon: MessageCircle,
-        color: "text-sky-400",
-        description: "Comments received",
-      },
-      {
-        label: "GIFTS",
-        value: count("gift"),
-        icon: Gift,
-        color: "text-amber-400",
-        description: "Gift events received",
-      },
-    ];
-  }, [visibleEvents, room]);
-
   // ========================================
   // FILTER EVENTS
   // ========================================
@@ -472,6 +423,53 @@ export default function App() {
       return matchType && content.includes(search.toLowerCase());
     });
   }, [visibleEvents, filter, search]);
+  // ========================================
+  // STATISTICS
+  // ========================================
+
+  const stats = useMemo(() => {
+    const count = (type) =>
+      visibleEvents.filter(
+        (event) => normalizeEventType(event.type) === normalizeEventType(type),
+      ).length;
+
+    return [
+      {
+        icon: Eye,
+        label: "VIEWERS",
+        color: "text-violet-400",
+        description: "Current audience",
+        value: room?.user_count ?? room?.userCount ?? 0,
+      },
+      {
+        icon: Heart,
+        label: "LIKES",
+        value: count("like"),
+        color: "text-pink-400",
+        description: "Like events received",
+      },
+      {
+        label: "COMMENTS",
+        icon: MessageCircle,
+        value: count("chat"),
+        color: "text-sky-400",
+        description: "Comments received",
+      },
+      {
+        icon: Gift,
+        label: "GIFTS",
+        value: count("gift"),
+        color: "text-amber-400",
+        description: "Gift events received",
+      },
+    ];
+  }, [visibleEvents, room]);
+
+  const username = getUsername(input);
+
+  const connected = status?.status === "connected";
+  const connecting =
+    status?.status === "connecting" || status?.status === "reconnecting";
 
   // ========================================
   // CONNECT
@@ -804,8 +802,8 @@ export default function App() {
                 {connected || connecting ? (
                   <button
                     type="button"
-                    onClick={handleDisconnect}
                     disabled={loading}
+                    onClick={handleDisconnect}
                     className="flex items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 px-6 py-4 text-sm font-bold text-red-400 hover:bg-red-500/20 disabled:opacity-50"
                   >
                     <Power size={17} />
@@ -1004,8 +1002,8 @@ export default function App() {
                         </div>
 
                         <button
-                          onClick={() => setRawEvent(event)}
                           title="View raw event"
+                          onClick={() => setRawEvent(event)}
                           className="shrink-0 rounded-lg p-2 text-slate-600 hover:bg-violet-500/10 hover:text-violet-300 sm:opacity-0 sm:group-hover:opacity-100"
                         >
                           <Code2 size={16} />
@@ -1197,8 +1195,8 @@ export default function App() {
 
                         <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.05]">
                           <div
-                            className={`h-full rounded-full transition-all duration-500 ${item.color}`}
                             style={{ width: `${percentage}%` }}
+                            className={`h-full rounded-full transition-all duration-500 ${item.color}`}
                           />
                         </div>
                       </div>
@@ -1241,12 +1239,12 @@ export default function App() {
 
           {rawEvent && (
             <div
-              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
               onClick={() => setRawEvent(null)}
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
             >
               <div
-                className="max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#111827] shadow-2xl"
                 onClick={(e) => e.stopPropagation()}
+                className="max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-white/10 bg-[#111827] shadow-2xl"
               >
                 <div className="flex items-center justify-between border-b border-white/[0.06] p-4 sm:p-5">
                   <div className="flex items-center gap-2">

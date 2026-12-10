@@ -21,7 +21,7 @@ afterEach(async () => {
   await Promise.all(
     tempDirs
       .splice(0)
-      .map((dir) => fs.rm(dir, { recursive: true, force: true })),
+      .map((dir) => fs.rm(dir, { force: true, recursive: true })),
   );
 });
 
@@ -30,9 +30,9 @@ test("phân event vào file JSONL theo ngày, phiên và type", async () => {
   await store.startSession();
 
   await Promise.all([
-    store.append({ id: "event-1", type: "chat" }),
-    store.append({ id: "event-2", type: "gift" }),
-    store.append({ id: "event-3", type: "chat" }),
+    store.append({ type: "chat", id: "event-1" }),
+    store.append({ type: "gift", id: "event-2" }),
+    store.append({ type: "chat", id: "event-3" }),
   ]);
   await store.flush();
 
@@ -73,12 +73,12 @@ test("mỗi phiên dùng timestamp riêng và giữ lại file phiên trước",
   const store = await createStore();
 
   await store.startSession();
-  await store.append({ id: "event-1", type: "chat" });
+  await store.append({ type: "chat", id: "event-1" });
   await store.flush();
   const firstTimestamp = store.sessionTimestamp;
 
   await store.startSession();
-  await store.append({ id: "event-2", type: "chat" });
+  await store.append({ type: "chat", id: "event-2" });
   await store.flush();
 
   assert.notEqual(firstTimestamp, store.sessionTimestamp);

@@ -23,10 +23,10 @@ function pickUser(data) {
   if (!source) return undefined;
 
   const user = {
-    uniqueId: firstValue(source.uniqueId, source.unique_id, source.uid),
-    nickname: firstValue(source.nickname, source.nickName, source.displayName),
     displayId: firstValue(source.displayId, source.display_id),
     userId: firstValue(source.userId, source.user_id, source.id),
+    uniqueId: firstValue(source.uniqueId, source.unique_id, source.uid),
+    nickname: firstValue(source.nickname, source.nickName, source.displayName),
     avatar: firstValue(
       source.avatarThumb,
       source.avatarMedium,
@@ -59,9 +59,17 @@ function pickRoom(data) {
 export function selectEventData(type, input) {
   const data = input && typeof input === "object" ? input : {};
   const selected = {
+    room: pickRoom(data),
     user: pickUser(data),
-    comment: firstValue(data.comment, data.content, data.text),
     giftId: firstValue(data.giftId, data.gift_id),
+    likeCount: firstValue(data.likeCount, data.like_count),
+    comment: firstValue(data.comment, data.content, data.text),
+    memberCount: firstValue(data.memberCount, data.member_count),
+    repeatCount: firstValue(data.repeatCount, data.repeat_count),
+    action: firstValue(data.displayType, data.label, data.action),
+    diamondCount: firstValue(data.diamondCount, data.diamond_count),
+    question: firstValue(data.question, data.questionDetails?.content),
+    totalLikeCount: firstValue(data.totalLikeCount, data.total_like_count),
     giftName: firstValue(
       data.giftName,
       data.gift_name,
@@ -69,14 +77,6 @@ export function selectEventData(type, input) {
       data.giftDetails?.name,
       data.gift?.name,
     ),
-    repeatCount: firstValue(data.repeatCount, data.repeat_count),
-    diamondCount: firstValue(data.diamondCount, data.diamond_count),
-    likeCount: firstValue(data.likeCount, data.like_count),
-    totalLikeCount: firstValue(data.totalLikeCount, data.total_like_count),
-    memberCount: firstValue(data.memberCount, data.member_count),
-    action: firstValue(data.displayType, data.label, data.action),
-    question: firstValue(data.question, data.questionDetails?.content),
-    room: pickRoom(data),
   };
 
   const normalizedType = String(type).toLowerCase();
